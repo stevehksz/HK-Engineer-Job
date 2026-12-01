@@ -974,6 +974,27 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 #icePub .notes-hero .note-stat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 13px;font-size:12.5px;margin-top:12px;margin-right:8px}
 #icePub .note-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
 #icePub .note-grid{display:block}
+#icePub .weekly-jobs{margin:12px 0;border:1px solid #cfe0ef;border-radius:12px;background:#f7fbff;overflow:hidden}
+#icePub .weekly-jobs>h2{margin:0;padding:13px 16px;font-size:15px;color:var(--navy);background:#eaf3fc;border-bottom:1px solid #d6e5f3}
+#icePub .weekly-jobs .wj-meta{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+#icePub .wj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:14px}
+#icePub .wj-col{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:12px 13px;min-width:0}
+#icePub .wj-col>h3{margin:0 0 4px;font-size:14px;color:var(--navy)}
+#icePub .wj-col .wj-en{font-size:11px;color:var(--muted);font-weight:400}
+#icePub .wj-list{list-style:none;margin:9px 0 0;padding:0}
+#icePub .wj-list li{padding:8px 0;border-top:1px dashed #e5eaf0;font-size:12.5px;line-height:1.55}
+#icePub .wj-list li:first-child{border-top:0}
+#icePub .wj-list li{transition:background .15s}
+#icePub .wj-list li:hover{background:#f4f8fc;border-radius:6px}
+#icePub .wj-list a.wj-title{color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px;display:inline;word-break:break-word}
+#icePub .wj-list a.wj-title:hover{color:#0b5fbf;text-decoration:underline}
+#icePub .wj-list a.wj-title:after{content:' ↗';font-size:11px;color:var(--muted);text-decoration:none}
+#icePub .wj-list .wj-apply{display:inline-block;margin-top:5px;padding:2px 9px;border:1px solid var(--primary);border-radius:5px;color:var(--primary);font-size:11px;font-weight:600;text-decoration:none;background:#fff}
+#icePub .wj-list .wj-apply:hover{background:var(--primary);color:#fff}
+#icePub .wj-list .wj-co{color:#4a5b6e;font-size:12px}
+#icePub .wj-list .wj-tags{color:var(--muted);font-size:11px;margin-top:2px}
+#icePub .wj-more{display:inline-block;margin-top:9px;font-size:12px;color:var(--primary);text-decoration:none}
+#icePub .wj-more:hover{text-decoration:underline}
 #icePub .radar-3rd{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fffdf7;overflow:hidden}
 #icePub .radar-3rd>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:var(--navy);user-select:none}
 #icePub .radar-3rd>summary::-webkit-details-marker{display:none}
@@ -2814,6 +2835,11 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
   <p class="lead">下面兩塊是<b>本站直接提供、點開即用</b>的工具：勞工處空缺排行榜、四站搜索直達。再下面折疊的是一個<b>第三方開源工具</b>的信息整理——作者另有其人，本站不託管、不背書、不收費，想折騰再自己決定。</p>
   <p style="font-size:13px;color:#1f7a4d;background:#eef8f2;border:1px solid #cbe8d8;border-radius:8px;padding:9px 12px;margin:0 0 4px;line-height:1.7">✅ <b>即開即用</b>：以下兩塊不用註冊、不用安裝任何軟件，手機／電腦都能直接點。</p>
 
+  <div class="weekly-jobs">
+    <h2>📅 每週精選職位 <span class="wj-meta">Site Engineer / QS / 機電 · 週一、週四早上更新 · 數據源自 JobsDB</span></h2>
+    <div class="wj-grid" id="weeklyJobsBody"><div class="wj-col">載入中…</div></div>
+  </div>
+
   <div class="card">
     <h2>🔥 今日熱招 · 勞工處空缺排行榜</h2>
     <p style="font-size:13.5px;color:#4a5b6e;margin:0 0 10px;line-height:1.7">下面是<b>勞工處互動就業服務</b>的全港空缺排行榜（政府公開數據，本站每週自動同步）。排行榜覆蓋全行業，工程類崗位請用下面的「四站搜索直達」。</p>
@@ -3798,6 +3824,52 @@ function radarLabourLoad(){
   sc.onload = function(){ if (window.RADAR_LABOUR) radarLabourRender(); else radarLabourFallback(box); };
   document.body.appendChild(sc);
 }
+function weeklyJobsEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function weeklyJobsRender(){
+  var box = document.getElementById('weeklyJobsBody'); if (!box) return;
+  var d = window.WEEKLY_JOBS;
+  if (!d || !d.groups || !d.groups.length){ weeklyJobsFallback(box); return; }
+  var h = '';
+  d.groups.forEach(function(g){
+    h += '<div class="wj-col"><h3>' + weeklyJobsEsc(g.zh) + ' <span class="wj-en">' + weeklyJobsEsc(g.en) + '</span></h3>';
+    h += '<ul class="wj-list">';
+    (g.items||[]).forEach(function(it){
+      h += '<li><a class="wj-title" href="' + weeklyJobsEsc(it.url) + '" target="_blank" rel="noopener noreferrer">' + weeklyJobsEsc(it.title) + '</a>'
+        + '<div class="wj-co">' + weeklyJobsEsc(it.company) + '</div>'
+        + '<div class="wj-tags">' + weeklyJobsEsc(it.region) + (it.posted ? ' · ' + weeklyJobsEsc(it.posted) : '') + '</div>'
+        + '<a class="wj-apply" href="' + weeklyJobsEsc(it.url) + '" target="_blank" rel="noopener noreferrer">申請 ↗</a></li>';
+    });
+    h += '</ul>';
+    h += '<a class="wj-more" href="' + weeklyJobsEsc(g.search) + '" target="_blank" rel="noopener noreferrer">JobsDB 全部職位 →</a> · ';
+    h += '<a class="wj-more" href="' + weeklyJobsEsc(g.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a> · ';
+    h += '<a class="wj-more" href="' + weeklyJobsEsc(g.indeed) + '" target="_blank" rel="noopener noreferrer">Indeed</a>';
+    h += '</div>';
+  });
+  box.innerHTML = h;
+}
+function weeklyJobsFallback(box){
+  var kw = [{zh:'Site Engineer',q:'site engineer'},{zh:'QS 工料測量師',q:'quantity surveyor'},{zh:'機電工程師',q:'building services engineer'}];
+  var h = '<p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">職位數據暫時載入失敗，可直接到招聘站搜尋最新版本：</p>';
+  kw.forEach(function(k){
+    var q = encodeURIComponent(k.q);
+    h += '<div style="margin:6px 0;font-size:13px"><b>' + k.zh + '</b>：'
+      + '<a href="https://hk.jobsdb.com/jobs?keywords=' + q + '" target="_blank" rel="noopener">JobsDB</a> · '
+      + '<a href="https://www.linkedin.com/jobs/search/?keywords=' + q + '&location=Hong%20Kong" target="_blank" rel="noopener">LinkedIn</a> · '
+      + '<a href="https://hk.indeed.com/jobs?q=' + q + '" target="_blank" rel="noopener">Indeed</a></div>';
+  });
+  box.innerHTML = h;
+}
+function weeklyJobsLoad(){
+  var box = document.getElementById('weeklyJobsBody'); if (!box) return;
+  if (window.WEEKLY_JOBS){ weeklyJobsRender(); return; }
+  if (document.getElementById('weeklyJobsScript')) return;
+  var sc = document.createElement('script');
+  sc.id = 'weeklyJobsScript';
+  sc.src = 'https://stevehksz.github.io/HK-Engineer-Job/app/weekly_jobs.js?cb=' + Date.now();
+  sc.onerror = function(){ weeklyJobsFallback(box); };
+  sc.onload = function(){ if (window.WEEKLY_JOBS) weeklyJobsRender(); else weeklyJobsFallback(box); };
+  document.body.appendChild(sc);
+}
 function radarKwFill(v){ var inp = document.getElementById('radarKw'); if (inp && v) inp.value = v; }
 function radarLinksFor(kw){
   var q = encodeURIComponent(kw);
@@ -3826,7 +3898,8 @@ function radarGo(site){
   if (w) { try { w.opener = null; } catch(e){} }
 }
 document.addEventListener('DOMContentLoaded', radarUpdateLinks);
-window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, radarKwFill: radarKwFill, radarGo: radarGo });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', weeklyJobsLoad); else weeklyJobsLoad();
+window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, radarKwFill: radarKwFill, radarGo: radarGo });
 
 /* ---------- v3.52 免費工程筆記：分類篩選 + 全文展開 ---------- */
 window.noteToggle = function(btn){
@@ -5403,7 +5476,7 @@ window.ICEPublic = Object.assign(window.ICEPublic || {}, { renderShopPane: rende
     init: initICEPublic
   };
   /* v3.24：radar 導出必須放在上面整體賦值之後——那是硬覆蓋，放在前面會被抹掉 */
-  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
+  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
   /* v3.28：glossary 導出同樣必須在主賦值之後 */
   Object.assign(window.ICEPublic, { glossaryLoad: glossaryLoad, glRender: glRender });
 /* v3.36：簡歷工坊公開版導出（rgTab / 檢查清單重置 / 付費牆重渲染） */
