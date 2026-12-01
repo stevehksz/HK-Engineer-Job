@@ -978,6 +978,14 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 #icePub .weekly-jobs>h2{margin:0;padding:13px 16px;font-size:15px;color:var(--navy);background:#eaf3fc;border-bottom:1px solid #d6e5f3}
 #icePub .weekly-jobs .wj-meta{font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
 #icePub .wj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:14px}
+#icePub .wj-cat{background:#fff;border:1px solid #e3e8ef;border-radius:10px;min-width:0;overflow:hidden}
+#icePub .wj-cat>summary{list-style:none;cursor:pointer;padding:12px 13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px;font-weight:600;color:var(--navy);background:linear-gradient(180deg,#fff,#f8fafc)}
+#icePub .wj-cat>summary::-webkit-details-marker{display:none}
+#icePub .wj-cat>summary:before{content:'▸';color:var(--primary);font-size:13px;transition:transform .15s}
+#icePub .wj-cat[open]>summary:before{transform:rotate(90deg)}
+#icePub .wj-cat>summary:hover{background:#f4f8fc}
+#icePub .wj-cat-n{margin-left:auto;font-size:11px;font-weight:400;color:var(--muted);background:#eef3f8;border-radius:10px;padding:2px 8px;white-space:nowrap}
+#icePub .wj-cat-body{padding:0 13px 13px;border-top:1px solid #eef2f7}
 #icePub .wj-col{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:12px 13px;min-width:0}
 #icePub .wj-col>h3{margin:0 0 4px;font-size:14px;color:var(--navy)}
 #icePub .wj-col .wj-en{font-size:11px;color:var(--muted);font-weight:400}
@@ -3831,8 +3839,8 @@ function weeklyJobsRender(){
   if (!d || !d.groups || !d.groups.length){ weeklyJobsFallback(box); return; }
   var h = '';
   d.groups.forEach(function(g){
-    h += '<div class="wj-col"><h3>' + weeklyJobsEsc(g.zh) + ' <span class="wj-en">' + weeklyJobsEsc(g.en) + '</span></h3>';
-    h += '<ul class="wj-list">';
+    h += '<details class="wj-cat"><summary><span class="wj-cat-t">' + weeklyJobsEsc(g.zh) + '</span> <span class="wj-en">' + weeklyJobsEsc(g.en) + '</span><span class="wj-cat-n">' + (g.items||[]).length + ' 個職位</span></summary>';
+    h += '<div class="wj-cat-body"><ul class="wj-list">';
     (g.items||[]).forEach(function(it){
       h += '<li><a class="wj-title" href="' + weeklyJobsEsc(it.url) + '" target="_blank" rel="noopener noreferrer">' + weeklyJobsEsc(it.title) + '</a>'
         + '<div class="wj-co">' + weeklyJobsEsc(it.company) + '</div>'
@@ -3843,7 +3851,7 @@ function weeklyJobsRender(){
     h += '<a class="wj-more" href="' + weeklyJobsEsc(g.search) + '" target="_blank" rel="noopener noreferrer">JobsDB 全部職位 →</a> · ';
     h += '<a class="wj-more" href="' + weeklyJobsEsc(g.linkedin) + '" target="_blank" rel="noopener noreferrer">LinkedIn</a> · ';
     h += '<a class="wj-more" href="' + weeklyJobsEsc(g.indeed) + '" target="_blank" rel="noopener noreferrer">Indeed</a>';
-    h += '</div>';
+    h += '</div></details>';
   });
   box.innerHTML = h;
 }
