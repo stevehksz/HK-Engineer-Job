@@ -974,6 +974,14 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 #icePub .notes-hero .note-stat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 13px;font-size:12.5px;margin-top:12px;margin-right:8px}
 #icePub .note-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
 #icePub .note-grid{display:block}
+#icePub .radar-3rd{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fffdf7;overflow:hidden}
+#icePub .radar-3rd>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:var(--navy);user-select:none}
+#icePub .radar-3rd>summary::-webkit-details-marker{display:none}
+#icePub .radar-3rd>summary::before{content:"\25B8";font-size:13px;color:var(--muted);transition:transform .15s;display:inline-block}
+#icePub .radar-3rd[open]>summary::before{transform:rotate(90deg)}
+#icePub .radar-3rd>summary:hover{background:#fff8e8}
+#icePub .radar-3rd .r3-body{padding:0 14px 4px}
+#icePub .radar-3rd .r3-note{font-size:13px;color:#7a5c14;background:#fff6da;border-left:3px solid #d4a72c;border-radius:6px;padding:9px 12px;margin:0 0 10px;line-height:1.7}
 #icePub .note-folder{border:1px solid var(--line);border-radius:12px;margin-bottom:11px;background:var(--card);overflow:hidden}
 #icePub .note-folder>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--navy);user-select:none}
 #icePub .note-folder>summary::-webkit-details-marker{display:none}
@@ -2802,8 +2810,9 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 
   <!-- 子分頁 1：求職渠道 -->
   <div class="jpane" data-jp="radar" hidden>
-  <h1>🛰 香港崗位雷達 · 求職自動化</h1>
-  <p class="lead">一個開源、跑在你自己電腦上的求職助手：自動盯招聘站 → 關鍵詞初篩 → AI 按你的背景打分 → 每天推一份到手機。本站只做介紹，不託管代碼、不參與收費。</p>
+  <h1>🛰 香港求職工具箱 · 即刻可用</h1>
+  <p class="lead">下面兩塊是<b>本站直接提供、點開即用</b>的工具：勞工處空缺排行榜、四站搜索直達。再下面折疊的是一個<b>第三方開源工具</b>的信息整理——作者另有其人，本站不託管、不背書、不收費，想折騰再自己決定。</p>
+  <p style="font-size:13px;color:#1f7a4d;background:#eef8f2;border:1px solid #cbe8d8;border-radius:8px;padding:9px 12px;margin:0 0 4px;line-height:1.7">✅ <b>即開即用</b>：以下兩塊不用註冊、不用安裝任何軟件，手機／電腦都能直接點。</p>
 
   <div class="card">
     <h2>🔥 今日熱招 · 勞工處空缺排行榜</h2>
@@ -2839,6 +2848,10 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
     </div>
   </div>
 
+  <details class="radar-3rd">
+    <summary>🔧 第三方開源工具信息（作者 prui0474 · MIT 授權）· 點開看完整介紹</summary>
+    <div class="r3-body">
+      <p class="r3-note">⚠️ 以下內容是<b>第三方開源項目</b>的整理，<b>不是本站開發、本站不託管、不背書、不提供技術支援</b>。原始倉庫：<a href="https://github.com/prui0474/hk-job-radar" target="_blank" rel="noopener noreferrer">github.com/prui0474/hk-job-radar ↗</a>。要裝軟件、填 API key、過人機驗證，全部由你和作者之間處理，本站不參與。</p>
   <div class="card">
     <h2>它是什麼</h2>
     <ul>
@@ -2892,6 +2905,8 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
       <li>本地運行，數據不出本機；只連它列出的幾個域名（三個招聘站、企業招聘域、api.deepseek.com、你選的推送服務）</li>
     </ul>
   </div>
+    </div>
+  </details>
 
   </div>
 
