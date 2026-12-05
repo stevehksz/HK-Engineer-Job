@@ -1003,6 +1003,16 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 #icePub .wj-list .wj-tags{color:var(--muted);font-size:11px;margin-top:2px}
 #icePub .wj-more{display:inline-block;margin-top:9px;font-size:12px;color:var(--primary);text-decoration:none}
 #icePub .wj-more:hover{text-decoration:underline}
+/* v3.70 工種一鍵直達 JobsDB */
+#icePub .wj-picker{margin:14px 16px 0;padding:12px 14px;background:#fff;border:1px solid #d9e6f2;border-radius:10px}
+#icePub .wj-picker-h{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:9px;line-height:1.5}
+#icePub .wj-picker-h small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+#icePub .wj-chips{display:flex;flex-wrap:wrap;gap:7px}
+#icePub .wj-chip{display:inline-block;padding:6px 11px;border:1px solid #c9ddef;border-radius:18px;background:#f2f8fe;color:var(--primary);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+#icePub .wj-chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+#icePub .wj-custom{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#icePub .wj-custom input{flex:1;min-width:180px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px}
+#icePub .wj-custom .wj-chip-go{background:var(--primary);color:#fff;border-color:var(--primary)}
 #icePub .radar-3rd{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fffdf7;overflow:hidden}
 #icePub .radar-3rd>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:var(--navy);user-select:none}
 #icePub .radar-3rd>summary::-webkit-details-marker{display:none}
@@ -2845,6 +2855,14 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 
   <div class="weekly-jobs">
     <h2>📅 每週精選職位 <span class="wj-meta">Site Engineer / QS / 機電 · 週一、週四早上更新 · 數據源自 JobsDB</span></h2>
+    <div class="wj-picker" id="wjPicker">
+      <div class="wj-picker-h">🎯 揀工種 · 直達 JobsDB 睇最新職位<small>按一下即時搜 JobsDB（唔受每週更新限制）· 全部喺 JobsDB 網站完成</small></div>
+      <div class="wj-chips" id="wjChips"></div>
+      <div class="wj-custom">
+        <input id="wjCustomKw" type="search" placeholder="自己輸入工種／關鍵詞，例如 structural engineer、site agent" aria-label="自訂職位關鍵詞">
+        <a class="wj-chip wj-chip-go" id="wjCustomGo" href="https://hk.jobsdb.com/jobs?keywords=engineer" target="_blank" rel="noopener noreferrer">去 JobsDB 搜尋 ↗</a>
+      </div>
+    </div>
     <div class="wj-grid" id="weeklyJobsBody"><div class="wj-col">載入中…</div></div>
   </div>
 
@@ -3833,6 +3851,37 @@ function radarLabourLoad(){
   document.body.appendChild(sc);
 }
 function weeklyJobsEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+/* v3.70 工種一鍵直達 JobsDB：常用工種芯片 + 自訂關鍵詞 */
+var WJ_TYPES = [
+  {t:'地盤／現場工程師', q:'site engineer'},
+  {t:'工料測量師 QS', q:'quantity surveyor'},
+  {t:'機電／屋宇裝備', q:'building services engineer'},
+  {t:'結構工程師', q:'structural engineer'},
+  {t:'土木工程師', q:'civil engineer'},
+  {t:'項目工程師', q:'project engineer'},
+  {t:'電氣工程師', q:'electrical engineer'},
+  {t:'機械工程師', q:'mechanical engineer'},
+  {t:'助理工程師', q:'assistant engineer'},
+  {t:'應屆畢業生', q:'graduate engineer'},
+  {t:'工地代理 Site Agent', q:'site agent'},
+  {t:'安全主任', q:'safety officer'}
+];
+function wjJobsUrl(q){ return 'https://hk.jobsdb.com/jobs?keywords=' + encodeURIComponent((q||'').trim() || 'engineer'); }
+function wjPickerRender(){
+  var box = document.getElementById('wjChips'); if (!box) return;
+  var h = '';
+  WJ_TYPES.forEach(function(x){
+    h += '<a class="wj-chip" href="' + weeklyJobsEsc(wjJobsUrl(x.q)) + '" target="_blank" rel="noopener noreferrer">' + weeklyJobsEsc(x.t) + ' ↗</a>';
+  });
+  box.innerHTML = h;
+  var inp = document.getElementById('wjCustomKw'), go = document.getElementById('wjCustomGo');
+  if (inp && go){
+    var sync = function(){ go.setAttribute('href', wjJobsUrl(inp.value)); };
+    inp.addEventListener('input', sync);
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); go.click(); } });
+    sync();
+  }
+}
 function weeklyJobsRender(){
   var box = document.getElementById('weeklyJobsBody'); if (!box) return;
   var d = window.WEEKLY_JOBS;
@@ -3907,7 +3956,8 @@ function radarGo(site){
 }
 document.addEventListener('DOMContentLoaded', radarUpdateLinks);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', weeklyJobsLoad); else weeklyJobsLoad();
-window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, radarKwFill: radarKwFill, radarGo: radarGo });
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wjPickerRender); else wjPickerRender();
+window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarGo: radarGo });
 
 /* ---------- v3.52 免費工程筆記：分類篩選 + 全文展開 ---------- */
 window.noteToggle = function(btn){
@@ -5484,7 +5534,7 @@ window.ICEPublic = Object.assign(window.ICEPublic || {}, { renderShopPane: rende
     init: initICEPublic
   };
   /* v3.24：radar 導出必須放在上面整體賦值之後——那是硬覆蓋，放在前面會被抹掉 */
-  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
+  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
   /* v3.28：glossary 導出同樣必須在主賦值之後 */
   Object.assign(window.ICEPublic, { glossaryLoad: glossaryLoad, glRender: glRender });
 /* v3.36：簡歷工坊公開版導出（rgTab / 檢查清單重置 / 付費牆重渲染） */
