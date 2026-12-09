@@ -1003,6 +1003,12 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 #icePub .wj-list .wj-tags{color:var(--muted);font-size:11px;margin-top:2px}
 #icePub .wj-more{display:inline-block;margin-top:9px;font-size:12px;color:var(--primary);text-decoration:none}
 #icePub .wj-more:hover{text-decoration:underline}
+/* v3.74 數據截點與絕對日期 */
+#icePub .wj-asof{display:block;margin-top:5px;font-size:12px;color:var(--muted);font-weight:400;line-height:1.6}
+#icePub .wj-asof b{color:var(--primary);font-weight:700}
+#icePub .wj-asof .wj-live{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid var(--primary);border-radius:5px;color:var(--primary);font-size:11px;text-decoration:none;background:#fff}
+#icePub .wj-asof .wj-live:hover{background:var(--primary);color:#fff}
+#icePub .wj-date{color:#8a94a3;font-size:10.5px;margin-left:4px}
 /* v3.70 工種一鍵直達 JobsDB */
 #icePub .wj-picker{margin:14px 16px 0;padding:12px 14px;background:#fff;border:1px solid #d9e6f2;border-radius:10px}
 #icePub .wj-picker-h{font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:9px;line-height:1.5}
@@ -2908,6 +2914,7 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
 
   <div class="weekly-jobs">
     <h2>📅 每週精選職位 <span class="wj-meta">Site Engineer / QS / 機電 · 週一、週四早上更新 · 數據源自 JobsDB</span></h2>
+    <div class="wj-asof" id="wjAsOf">📊 數據截點：載入中…</div>
     <div class="wj-picker" id="wjPicker">
       <div class="wj-picker-h">🎯 揀工種 · 直達 JobsDB 睇最新職位<small>按一下即時搜 JobsDB（唔受每週更新限制）· 全部喺 JobsDB 網站完成</small></div>
       <div class="wj-chips" id="wjChips"></div>
@@ -3935,10 +3942,30 @@ function wjPickerRender(){
     sync();
   }
 }
+/* v3.74 相對時間 → 絕對日期：以 asOf 為基準倒推，避免「1m ago」隔幾日仍顯示為最新 */
+function weeklyJobsAbsDate(posted, asOf){
+  if (!posted || !asOf) return '';
+  var m = String(posted).match(/(\d+)\s*([mhd])/i); if (!m) return '';
+  var n = parseInt(m[1],10), unit = m[2].toLowerCase();
+  var base = new Date(String(asOf).replace(' ','T'));
+  if (isNaN(base.getTime())) return '';
+  var mins = n * ({m:1,h:60,d:1440}[unit] || 0);
+  base.setMinutes(base.getMinutes() - mins);
+  var mm = String(base.getMonth()+1).padStart(2,'0'), dd = String(base.getDate()).padStart(2,'0');
+  var hh = String(base.getHours()).padStart(2,'0'), mi = String(base.getMinutes()).padStart(2,'0');
+  return mm + '-' + dd + ' ' + hh + ':' + mi;
+}
+function weeklyJobsRenderAsOf(d){
+  var el = document.getElementById('wjAsOf'); if (!el) return;
+  if (!d || !d.asOf){ el.textContent = '📊 數據截點：未知（建議直接去 JobsDB 睇即時職位）'; return; }
+  el.innerHTML = '📊 數據截點：<b>' + weeklyJobsEsc(d.asOf) + '</b>（每週一、四更新 · 以下為抓取時嘅快照）'
+    + '<a class="wj-live" href="https://hk.jobsdb.com/jobs?keywords=site%20engineer" target="_blank" rel="noopener noreferrer">🔴 睇 JobsDB 即時最新 ↗</a>';
+}
 function weeklyJobsRender(){
   var box = document.getElementById('weeklyJobsBody'); if (!box) return;
   var d = window.WEEKLY_JOBS;
   if (!d || !d.groups || !d.groups.length){ weeklyJobsFallback(box); return; }
+  weeklyJobsRenderAsOf(d);
   var h = '';
   d.groups.forEach(function(g){
     h += '<details class="wj-cat"><summary><span class="wj-cat-t">' + weeklyJobsEsc(g.zh) + '</span> <span class="wj-en">' + weeklyJobsEsc(g.en) + '</span><span class="wj-cat-n">' + (g.items||[]).length + ' 個職位</span></summary>';
@@ -3946,7 +3973,7 @@ function weeklyJobsRender(){
     (g.items||[]).forEach(function(it){
       h += '<li><a class="wj-title" href="' + weeklyJobsEsc(it.url) + '" target="_blank" rel="noopener noreferrer">' + weeklyJobsEsc(it.title) + '</a>'
         + '<div class="wj-co">' + weeklyJobsEsc(it.company) + '</div>'
-        + '<div class="wj-tags">' + weeklyJobsEsc(it.region) + (it.posted ? ' · ' + weeklyJobsEsc(it.posted) : '') + '</div>'
+        + '<div class="wj-tags">' + weeklyJobsEsc(it.region) + (it.posted ? ' · ' + weeklyJobsEsc(it.posted) : '') + (weeklyJobsAbsDate(it.posted, d.asOf) ? ' <span class="wj-date">(' + weeklyJobsAbsDate(it.posted, d.asOf) + ' 張貼)</span>' : '') + '</div>'
         + '<a class="wj-apply" href="' + weeklyJobsEsc(it.url) + '" target="_blank" rel="noopener noreferrer">申請 ↗</a></li>';
     });
     h += '</ul>';
@@ -4010,7 +4037,7 @@ function radarGo(site){
 document.addEventListener('DOMContentLoaded', radarUpdateLinks);
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', weeklyJobsLoad); else weeklyJobsLoad();
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wjPickerRender); else wjPickerRender();
-window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarGo: radarGo });
+window.ICEPublic = Object.assign(window.ICEPublic || {}, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, weeklyJobsAbsDate: weeklyJobsAbsDate, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarGo: radarGo });
 
 /* ---------- v3.52 免費工程筆記：分類篩選 + 全文展開 ---------- */
 window.noteToggle = function(btn){
@@ -5587,7 +5614,7 @@ window.ICEPublic = Object.assign(window.ICEPublic || {}, { renderShopPane: rende
     init: initICEPublic
   };
   /* v3.24：radar 導出必須放在上面整體賦值之後——那是硬覆蓋，放在前面會被抹掉 */
-  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
+  Object.assign(window.ICEPublic, { radarLabourLoad: radarLabourLoad, radarLabourRender: radarLabourRender, weeklyJobsLoad: weeklyJobsLoad, weeklyJobsRender: weeklyJobsRender, weeklyJobsFallback: weeklyJobsFallback, weeklyJobsAbsDate: weeklyJobsAbsDate, wjPickerRender: wjPickerRender, radarKwFill: radarKwFill, radarUpdateLinks: radarUpdateLinks, radarLinksFor: radarLinksFor, radarGo: radarGo });
   /* v3.28：glossary 導出同樣必須在主賦值之後 */
   Object.assign(window.ICEPublic, { glossaryLoad: glossaryLoad, glRender: glRender });
 /* v3.36：簡歷工坊公開版導出（rgTab / 檢查清單重置 / 付費牆重渲染） */
