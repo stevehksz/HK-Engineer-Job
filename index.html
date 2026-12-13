@@ -1671,9 +1671,138 @@ body[data-view="public"][data-embed="1"] #pubBackBar{display:flex}
     <button type="button" class="cat-tab" data-jt="ice">🎓 ICE考牌</button>
     <button type="button" class="cat-tab" data-jt="edu">🏛 學歷認證</button>
     <button type="button" class="cat-tab" data-jt="cpd">📚 免費 CPD</button>
+  <button type="button" class="cat-tab" data-jt="nec">📋 NEC4 PM</button>
   </div>
 
   <!-- 子頁籤 1：香港考牌（v2.9.6 新增——HKIE MHKIE 與 RPE 本地路線） -->
+  <!-- 子頁籤：NEC4 PM 報考時間表（v3.77） -->
+  <div class="jpane" data-jp="nec" hidden>
+  <div class="hero">
+    <h1>📋 NEC4 PM 認證 · 報考時間表</h1>
+    <p class="lead">想做 NEC4 ECC 項目經理（Project Manager），香港其實冇一個叫「NEC4 PM 牌照考試」嘅嘢——市面所有係 <b>NEC 官方 PMA（Project Manager Accreditation）認證課程</b>：NEC 設計課程同考核、發證，香港機構只係獲授權辦學。呢頁幫你理清邊條路、點報、幾時報。</p>
+    <p><span class="tag">① 三條路線看清</span><span class="tag">② 報考條件</span><span class="tag">③ 三階段流程</span><span class="tag">④ 2026 班次時間表</span><span class="tag">⑤ 費用同查詢</span></p>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px">🗓 資料核實：<b>2026-12-13</b> · 班次、費用、合格要求會變，報名前一律以官方當期為準。</p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px;border-left:4px solid #c0392b">
+    <div class="card-title">⚠️ 先糾正一個常見誤解</div>
+    <p style="font-size:13.5px;margin:8px 0 0">NEC 合約本身<b>唔強制</b>項目經理要持證——ECC 只要求在 Contract Data 具名。持证通常係業主招標、框架協議或 Scope 嘅額外要求。想入 NEC 官方名冊，就要讀 PMA；只想攞一張培訓證書，路線可以唔同。<b>報名前先分清楚你要嗰張係邊間發嘅證。</b></p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">01 ｜ 三條（其實四個承辦）路線對比</div>
+    <div style="overflow-x:auto;margin-top:10px">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:640px">
+      <thead><tr style="background:var(--primary);color:#fff">
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">路線 / 承辦</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">證書由誰發</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">報考門檻</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">形式 / 語言</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:9px 10px"><b>NEC 官方直營</b><br><span style="color:var(--muted)">中環 / 九龍香港場</span></td>
+          <td style="padding:9px 10px">NEC（Thomas Telford，ICE 旗下）</td>
+          <td style="padding:9px 10px">進階課，無硬門檻；先修 2 個線上模組</td>
+          <td style="padding:9px 10px">Classroom / Virtual / Blended；英語，往年有粵語場</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:9px 10px"><b>HKIA Academy</b><br><span style="color:var(--muted)">香港建築師學會</span></td>
+          <td style="padding:9px 10px">NEC 官方（入 NEC 名冊）</td>
+          <td style="padding:9px 10px">面向 HKIA 會員；20 人一班、10 人开班；先修模組</td>
+          <td style="padding:9px 10px">全實體 4 日；英語；9:00–17:00</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border)">
+          <td style="padding:9px 10px"><b>HKIC 香港建造學院</b></td>
+          <td style="padding:9px 10px">NEC 官方（入 NEC 名冊）</td>
+          <td style="padding:9px 10px">NEC4 ECC 實務 <b>≥3 年</b>，最好做過 PM；懂 ECC 主/次 Option</td>
+          <td style="padding:9px 10px">Part-time 32.5 小時；<b>粵語</b>；線上预习 + 面授</td>
+        </tr>
+        <tr>
+          <td style="padding:9px 10px"><b>SRDI / APRIMAHK</b></td>
+          <td style="padding:9px 10px"><b style="color:#c0392b">APRIMAHK 發證、CABE 認可——同 NEC 官方唔係同一張證</b></td>
+          <td style="padding:9px 10px">相關大專以上 + <b>≥5 年</b>合約/項目管理實務；總評 ≥70%</td>
+          <td style="padding:9px 10px">4 日（每周六）；證書 5 年有效</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">數據源：NEC 官網、HKIA 活動頁、HKIC 課程頁、SRDI 課程頁（見文末連結）· 核實 2026-12-13。</p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">02 ｜ 報考三階段流程（由報名到入冊）</div>
+    <div class="path-grid" style="margin-top:10px">
+      <div class="path-card"><div class="path-head"><div class="ph-top"><h4>Phase 1 · 線上先修</h4><span class="ph-tag">報名前</span></div><p>先完成 2 個線上模組同內置測評：<b>Introduction to NEC4 ECC</b>、<b>NEC4 ECC – Managing Time and the Programme</b>。官方明確講：呢部分冇做完，唔准上面授。</p></div></div>
+      <div class="path-card"><div class="path-head"><div class="ph-top"><h4>Phase 2 · 面授 / 混合</h4><span class="ph-tag">4 日</span></div><p>Project start-up、programme &amp; risk、commercial、contract management、project closure。Classroom / Virtual 4 日；Blended 係 17 個線上微模組 + 1 次導師整合課。</p></div></div>
+      <div class="path-card"><div class="path-head"><div class="ph-top"><h4>Phase 3 · 課後評估</h4><span class="ph-tag">入冊</span></div><p>選擇題為主、含情境題。通過後獲電子證書、列入 <b>NEC Accreditation Register</b>，可用 post-nominal。認證 <b>5 年有效</b>，到期要 recertification。唔通過可重考評估，唔使重上面授。</p></div></div>
+    </div>
+    <p style="font-size:12.5px;margin:10px 0 0">已有 NEC3 認證可走 <b>NEC3 → NEC4 PMA 延伸課</b>（1 日）。官方提醒：要求、形式同合格分數會不時變，公開文件之間未必一致——一切以當期 Delegate Guide 為準。</p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">03 ｜ 2026 香港班次時間表（快照）</div>
+    <p style="font-size:13px;margin:8px 0 0">以下係 2026 年已核實嘅香港班次。<b>截至核實日（2026-12-13），多數已結束</b>——列出嚟係畀你對照周期規律，唔係叫你而家去報。2027 班期官網尚未公佈，查最新移位方法見下一節。</p>
+    <div style="overflow-x:auto;margin-top:10px">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:560px">
+      <thead><tr style="background:var(--primary);color:#fff">
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">承辦</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">2026 班次</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">日期</th>
+        <th style="padding:9px 10px;text-align:left;white-space:nowrap">狀態</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">NEC 官方（香港）</td><td style="padding:9px 10px">Central / Kowloon 場</td><td style="padding:9px 10px">11-07、12-05（週六）</td><td style="padding:9px 10px;color:var(--muted)">已過</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">HKIA Class 9</td><td style="padding:9px 10px">10 月四個週六</td><td style="padding:9px 10px">10-10 / 17 / 24 / 31</td><td style="padding:9px 10px;color:var(--muted)">已過</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">HKIA Class 10</td><td style="padding:9px 10px">11 月四個週六</td><td style="padding:9px 10px">11-07 / 14 / 21 / 28</td><td style="padding:9px 10px;color:var(--muted)">已過</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">SRDI</td><td style="padding:9px 10px">1 月四個週六 9:00–18:00</td><td style="padding:9px 10px">01-03 ～ 01-24</td><td style="padding:9px 10px;color:var(--muted)">已過</td></tr>
+        <tr><td style="padding:9px 10px">HKIC</td><td style="padding:9px 10px">Part-time 32.5 小時</td><td style="padding:9px 10px">官網未公佈具體班期</td><td style="padding:9px 10px;color:#c0392b">待公佈</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin:8px 0 0">班次數據源同上 · 核實 2026-12-13 · 每一班實際日期/截止日以承辦方當期公告為準。</p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">04 ｜ 點樣查 2027「最新」班次（自己動手）</div>
+    <ul style="font-size:13.5px;margin:8px 0 0;padding-left:20px">
+      <li style="padding:4px 0"><b>NEC 官方</b>：入官網 PMA 課程頁 → Pick a location 選 <b>Central (Hong Kong) / Kowloon (Hong Kong)</b> → Pick a start date 就見到最近場次，可 Add to Basket 直接付款。</li>
+      <li style="padding:4px 0"><b>HKIA</b>：活動頁睇 Class 11 之後嘅新班（Google 表單報名，先到先得）。</li>
+      <li style="padding:4px 0"><b>HKIC</b>：課程頁（Programme Code: NEC4）查新班，粵語授課，適合想用粵語上課嘅人。</li>
+      <li style="padding:4px 0"><b>確認證書</b>：報名前問清楚——要入 NEC Accreditation Register 就揀 NEC / HKIA / HKIC；SRDI 嗰張係 APRIMAHK 發、CABE 認可，唔係 NEC 官方證。</li>
+    </ul>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">05 ｜ 費用同查詢（2026 參考）</div>
+    <div style="overflow-x:auto;margin-top:10px">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:480px">
+      <thead><tr style="background:var(--primary);color:#fff"><th style="padding:9px 10px;text-align:left">承辦</th><th style="padding:9px 10px;text-align:left">費用</th><th style="padding:9px 10px;text-align:left">包含</th></tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">HKIA</td><td style="padding:9px 10px"><b>HK$17,600</b></td><td style="padding:9px 10px">5 本教材、課前+課後評估、e-NEC 證書</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:9px 10px">NEC 官方（香港場）</td><td style="padding:9px 10px">課堂/虛擬 <b>£2,046 起</b>；混合 <b>£1,810 起</b></td><td style="padding:9px 10px">2 門線上課 1 個月、ECC 文本、2 本指南、證書（可切 HKD 顯示）</td></tr>
+        <tr><td style="padding:9px 10px">SRDI</td><td style="padding:9px 10px"><b>HK$16,000</b></td><td style="padding:9px 10px">4 日課；評估另排；APRIMAHK 證書</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="font-size:13px;margin:10px 0 0"><b>官方查詢</b>：NEC 認證事務 accreditations@neccontract.com / +44 20 7665 2457；HKIA BP Secretariat 2511 6323 / bp@hkia.org.hk。HKIC 費用官網未讀到，直接問。</p>
+  </div>
+
+  <div class="card card-pad" style="margin-bottom:16px">
+    <div class="card-title">🔗 官方連結（核實 2026-12-13）</div>
+    <ul style="font-size:13.5px;margin:8px 0 0;padding-left:20px">
+      <li style="padding:4px 0"><a href="https://www.neccontract.com/products/training/nec4-ecc-project-manager-accreditation" target="_blank" rel="noopener noreferrer">NEC 官方 PMA 課程頁（查香港場次/報名）↗</a></li>
+      <li style="padding:4px 0"><a href="https://www.hkia.net/en/whats-on/1/events/detail/1304" target="_blank" rel="noopener noreferrer">HKIA Academy 培訓活動頁 ↗</a></li>
+      <li style="padding:4px 0"><a href="https://hkic.edu.hk/en/programmes/pro-dev/mgmt/nec4" target="_blank" rel="noopener noreferrer">HKIC NEC4 ECC PMA 課程頁（粵語）↗</a></li>
+      <li style="padding:4px 0"><a href="https://srdi.hk?p=6587/" target="_blank" rel="noopener noreferrer">SRDI NEC4 Accredited PM 課程頁 ↗</a></li>
+      <li style="padding:4px 0"><a href="https://www.neccontract.com/getmedia/12c99d4e-2b20-448f-a12f-c8c668603781/NEC4-ECC-PMA-Delegate-Guide-v2-2.pdf" target="_blank" rel="noopener noreferrer">NEC4 ECC PMA Delegate Guide（PDF，報考前必讀）↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-pad">
+    <p style="font-size:12px;color:var(--muted);margin:0">📌 免責：本頁為公開資料整理，非官方資訊，亦非專業意見。NEC 官方明確表示要求、形式同合格分數會不時变化，公開文件可能不一致；一切以 NEC 及承辦機構當期公告 / Delegate Guide 為準。葉工與 NEC、HKIA、HKIC、SRDI 無隸屬或合作關係。</p>
+  </div>
+  </div>
   <div class="jpane" data-jp="hk">
   <div class="hero">
     <h1>🇭🇰 香港考牌 · 目錄</h1>
@@ -3821,7 +3950,7 @@ function licGo(jt){
 }
 window.licGo = licGo;   /* 卡片 onclick 需要（本 script 為 IIFE 包裹，頂層宣告不會自動掛到 window） */
 function go(id){
-  var sub = (id === 'ice' || id === 'edu' || id === 'qs' || id === 'ee' || id === 'ewl' || id === 'uk' || id === 'cpd') ? id : null;   /* 舊鏈接 go('ice')/go('edu')/go('qs')/go('ee')/go('ewl')/go('uk')/go('cpd') → 打開 lic 並激活對應子頁（v3.17 併入 CPD） */
+  var sub = (id === 'ice' || id === 'edu' || id === 'qs' || id === 'ee' || id === 'ewl' || id === 'uk' || id === 'cpd' || id === 'nec') ? id : null;   /* 舊鏈接 go('ice')/go('edu')/go('qs')/go('ee')/go('ewl')/go('uk')/go('cpd') → 打開 lic 並激活對應子頁（v3.17 併入 CPD） */
   if (sub) id = 'lic';
   const lit = ICE_SUBS[id] ? 'lic' : id;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab===lit));
