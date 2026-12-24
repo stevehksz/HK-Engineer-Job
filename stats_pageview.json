@@ -1,9 +1,9 @@
 {
- "hits": 547,
- "fetched": 103,
- "visitors": 444,
+ "hits": 551,
+ "fetched": 104,
+ "visitors": 447,
  "since": "2026-11-18",
- "asOf": "2026-12-24 07:25 HKT",
+ "asOf": "2026-12-24 12:01 HKT",
  "counter": "https://hits.sh/github.com/stevehksz/HK-Engineer-Job.svg?style=flat-square",
  "note": "visitors = hits - fetched（hits.sh 每抓一次就 +1，fetched 记录抓取次数）；只统计 github.io 公开版，主站见云端 site_stats。",
  "history": [
@@ -149,7 +149,7 @@
   },
   {
    "date": "2026-12-24",
-   "visitors": 444
+   "visitors": 447
   }
  ]
 }
